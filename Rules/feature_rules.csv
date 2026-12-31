@@ -1,0 +1,9 @@
+特征,最小直径,最大直径,刀路,刀具类型,刀具直径规则,余量,备注
+通孔,0,20,Drill,Drill,SAME,0,深径比>3自动改啄钻
+通孔,20,40,CircleMill,EndMill,HALF,0,大孔优先圆铣；精度高时选螺旋下刀
+螺纹孔,0,30,Tap,TapRight,SAME,0,底孔直径映射丝锥规格；攻丝转速请人工确认
+沉孔,0,100,CircleMill,EndMill,HALF,0,铣刀直径需小于沉孔径；深度取台阶差
+外形轮廓,0,100000,Contour,EndMill,NEAREST:12,0.3,侧刃分层；余量留精加工
+型腔,0,100000,Pocket,EndMill,HALF,0.3,按最小内圆角×0.8选刀
+开放轮廓,0,100000,Contour,EndMill,NEAREST:10,0.2,开口槽或局部修形
+飞面,0,100000,Facing,FaceMill,FIXED:63,0,走刀重叠75%

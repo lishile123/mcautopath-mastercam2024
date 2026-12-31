@@ -1,0 +1,5 @@
+APPLICATION "McAutoPath"
+FUNC_DLL "CHooks\McAutoPath.dll"
+FNAME "智能刀路助手"
+FCAT "NETHook"
+FUNCTION NET "Run"
