@@ -1,0 +1,6 @@
+bin/
+out/*.csv
+out/*.txt
+*.user
+*.suo
+.vs/
