@@ -118,15 +118,18 @@ McAutoPath/
 
 ## 同步到 GitHub
 
-当前 GitHub 连接器（GitHub App）没有「创建仓库」权限，`POST /user/repos` 返回 `403 Resource not accessible by integration`，因此仓库需先在 github.com 上手工建好（空仓库即可），之后任选一种推送方式：
+仓库：**https://github.com/lishile123/mcautopath-mastercam2024**（Public，`main` 分支），全套 22 个文件已推送并逐项核对一致。
+
+一个环境限制值得记下：WorkBuddy 的 GitHub 连接器（`CodeBuddy-Connector` GitHub App 的用户授权）只有**读权限**，建仓 `POST /user/repos`、写文件 `PUT /contents/...`、建树 `POST /git/trees` 全部返回 `403 Resource not accessible by integration`；账号下也没有可配置的 App 安装，所以不能靠"补权限"让连接器写。实际路径是：在 github.com 网页端建空仓库 → 用一个短期 classic PAT（`repo` scope）走 `api.github.com` 的 Git Data API 一次提交推完全套文件。
+
+后续同步任选一种：
 
 ```powershell
-# 方式 A：本地 git 推送（已初始化并提交）
+# 方式 A：本地 git 推送（已初始化并提交，需本机配置 GitHub 凭据）
 powershell -ExecutionPolicy Bypass -File D:\MastercamDev\McAutoPath\push_to_github.ps1 -Repo mcautopath-mastercam2024
-
-# 方式 B：建好空仓库后让 WorkBuddy 用 GitHub 连接器 push_files 上传全套文件
+# 方式 B：在 github.com 网页端直接改文件 / 上传文件
 ```
 
-也可以给该 GitHub App 补上 Administration: write 权限，之后即可由连接器直接建仓。
+从 GitHub 克隆后记得跑 `tools/convert_ft.ps1` 把 UTF-8 的 `.ft` 转成 GBK 再部署。
 
 配套文档见仓库 `docs/方案_特征识别自动编程.md` 与 `docs/方案_从历史程序学习.md`。
